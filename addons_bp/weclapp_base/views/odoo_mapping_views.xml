@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="odoo_mapping_view_form" model="ir.ui.view">
+        <field name="name">odoo.mapping.view.form.inherit</field>
+        <field name="inherit_id" ref="bp_odoo_mapping.odoo_mapping_view_form"/>
+        <field name="model">odoo.mapping</field>
+        <field name="arch" type="xml">
+            <field name="sync_field" position="after">
+                <field name="hour_ceiling" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

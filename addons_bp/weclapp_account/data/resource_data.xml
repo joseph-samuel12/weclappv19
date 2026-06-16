@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="weclapp_resource_sales_invoice_resource" model="weclapp.resource">
+            <field name="name">Sale Invoice</field>
+            <field name="resource_name">salesInvoice</field>
+            <field name="odoo_model_id" ref="account.model_account_move"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.account_move_customer_invoice_mapping"/>
+        </record>
+
+        <record id="weclapp_resource_purchase_invoice_resource" model="weclapp.resource">
+            <field name="name">Purchase Invoice</field>
+            <field name="resource_name">purchaseInvoice</field>
+            <field name="odoo_model_id" ref="account.model_account_move"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.account_move_vendor_bill_mapping"/>
+        </record>
+
+        <!-- Weclapp Resource Group -->
+        <record id="account_move_resource_group" model="weclapp.resource.group">
+            <field name="name">Invoices</field>
+            <field name="sequence">20</field>
+            <field name="resource_ids" eval="[
+                Command.link(ref('weclapp_resource_sales_invoice_resource')),
+                Command.link(ref('weclapp_resource_purchase_invoice_resource')),
+            ]"/>
+        </record>
+
+        <!-- Documents -->
+        <record id="documents_sale_invoices_resource" model="weclapp.resource">
+            <field name="name">Documents (Sale Invoices)</field>
+            <field name="resource_name">document</field>
+            <field name="odoo_model_id" ref="base.model_ir_attachment"/>
+            <field name="odoo_mapping_id" ref="weclapp_documents.attachment_mapping"/>
+            <field name="loop_over_resource">True</field>
+            <field name="weclapp_resource_id" ref="weclapp_resource_sales_invoice_resource"/>
+            <field name="resource_group_ids" eval="[
+                Command.link(ref('weclapp_documents.documents_resource_group')),
+            ]"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="documents_purchase_invoices_resource" model="weclapp.resource">
+            <field name="name">Documents (Purchase Invoices)</field>
+            <field name="resource_name">document</field>
+            <field name="odoo_model_id" ref="base.model_ir_attachment"/>
+            <field name="odoo_mapping_id" ref="weclapp_documents.attachment_mapping"/>
+            <field name="loop_over_resource">True</field>
+            <field name="weclapp_resource_id" ref="weclapp_resource_purchase_invoice_resource"/>
+            <field name="resource_group_ids" eval="[
+                Command.link(ref('weclapp_documents.documents_resource_group')),
+            ]"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Accounting setting resources -->
+        <record id="weclapp_resource_res_currency_resource" model="weclapp.resource">
+            <field name="name">Currency</field>
+            <field name="resource_name">currency</field>
+            <field name="odoo_model_id" ref="base.model_res_currency"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.res_currency_mapping"/>
+        </record>
+
+        <record id="weclapp_resource_weclapp_account_tax_resource" model="weclapp.resource">
+            <field name="name">Weclapp Tax</field>
+            <field name="resource_name">tax</field>
+            <field name="odoo_model_id" ref="weclapp_account.model_weclapp_account_tax"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.weclapp_account_tax_mapping"/>
+        </record>
+
+        <record id="weclapp_resource_account_payemnt_term_resource" model="weclapp.resource">
+            <field name="name">Payment Term</field>
+            <field name="resource_name">termOfPayment</field>
+            <field name="odoo_model_id" ref="account.model_account_payment_term"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.account_payment_term_mapping"/>
+        </record>
+
+        <!-- Weclapp Resource Group -->
+        <record id="account_setting_resource_group" model="weclapp.resource.group">
+            <field name="name">Accounting Settings</field>
+            <field name="sequence">10</field>
+            <field name="resource_ids" eval="[
+                Command.link(ref('weclapp_resource_res_currency_resource')),
+                Command.link(ref('weclapp_resource_weclapp_account_tax_resource')),
+                Command.link(ref('weclapp_resource_account_payemnt_term_resource')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

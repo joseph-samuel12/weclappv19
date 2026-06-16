@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="weclapp_resource_units_of_measure_resource" model="weclapp.resource">
+            <field name="name">Unit of Measure</field>
+            <field name="resource_name">unit</field>
+            <field name="odoo_model_id" ref="uom.model_uom_uom"/>
+            <field name="odoo_mapping_id" ref="weclapp_uom.uom_uom_mapping"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Weclapp Resource Group -->
+        <record id="units_of_measure_resource_group" model="weclapp.resource.group">
+            <field name="name">Units of Measure</field>
+            <field name="sequence">10</field>
+            <field name="important_warning">
+                You have to set the column external abbreviation in units of measure and also create the ones that
+                exist in Weclapp and do not exist in Odoo, then they are configured to work with Weclapp integration
+            </field>
+            <field name="resource_ids" eval="[
+                Command.link(ref('weclapp_resource_units_of_measure_resource')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

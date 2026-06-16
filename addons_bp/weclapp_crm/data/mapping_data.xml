@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Mapping: CRM Stage -->
+        <record id="crm_stage_mapping" model="odoo.mapping">
+            <field name="name">CRM Stage</field>
+            <field name="model_id" ref="crm.model_crm_stage"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_crm_stage__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_crm.field_crm_stage__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_crm_stage__is_won" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_stage__is_won"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    percentage = data.get('probability', 0)
+    if percentage == 100:
+        return True
+    return False
+                    </field>
+                </record>
+
+                <record id="mapping_field_crm_stage__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_stage__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+                <record id="mapping_field_crm_stage__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_stage__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+            </field>
+        </record>
+
+        <!-- Mapping: CRM Lost Reason -->
+        <record id="crm_lost_reason_mapping" model="odoo.mapping">
+            <field name="name">CRM Lost Reason</field>
+            <field name="model_id" ref="crm.model_crm_lost_reason"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_crm_lost_reason__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lost_reason__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    description = data.get('name', '') + data.get('description', '')
+    return description
+                    </field>
+                </record>
+
+                <record id="mapping_field_crm_lost_reason__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lost_reason__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_crm_lost_reason__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_crm.field_crm_lost_reason__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+            </field>
+        </record>
+
+        <!-- Mapping: CRM Lead -->
+        <record id="crm_lead_mapping" model="odoo.mapping">
+            <field name="name">CRM Lead</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="line_ids">
+
+                <!-- The customer ID is the ID of the lead, we link it in the lead -->
+                <record id="mapping_field_crm_lead__partner_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__partner_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_crm_lead__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">leadNumber</field>
+                </record>
+
+                <record id="mapping_field_crm_lead__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_crm_lead__user_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__user_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">responsibleUserId</field>
+                </record>
+
+                <record id="mapping_field_crm_lead__type" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__type"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'lead'
+                    </field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__stage_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__stage_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">salesStageId</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__description" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__description"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">description</field>
+                </record>
+
+            </field>
+        </record>
+
+        <!-- Mapping: CRM Opportunity -->
+        <record id="crm_opportunity_mapping" model="odoo.mapping">
+            <field name="name">CRM Opportunity</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_crm_opportunity__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_crm.field_crm_lead__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__user_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__user_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">responsibleUserId</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__expected_revenue" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__expected_revenue"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">revenue</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__probability" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__probability"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">salesProbability</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__lost_reason_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__lost_reason_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">winLossReasonId</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__type" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__type"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'opportunity'
+                    </field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__stage_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__stage_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">salesStageId</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__date_deadline" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__date_deadline"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">expectedSignatureDate</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__partner_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__partner_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">customerId</field>
+                </record>
+
+                <record id="mapping_field_crm_opportunity__description" model="odoo.mapping.line">
+                    <field name="field_id" ref="crm.field_crm_lead__description"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">description</field>
+                </record>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

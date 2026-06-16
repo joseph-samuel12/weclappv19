@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="select_parent_wizard_view" model="ir.ui.view">
+        <field name="name">select.parent.wizard.view</field>
+        <field name="model">select.parent.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Parent">
+                <sheet>
+                    <div class="alert alert-info">
+                        <i class="fa fa-info-circle"></i>
+                        Please, check the information of the Contact you are about to create.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="parent_id" domain="[('id', 'in', context.get('related_ids'))]"
+                                   options="{'no_create': True}"/>
+                            <field name="contact_type"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="select_parent_wizard_action" model="ir.actions.act_window">
+        <field name="name">Select Parent</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">select.parent.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="select_parent_wizard_view"/>
+    </record>
+
+</odoo>

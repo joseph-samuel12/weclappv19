@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+
+        <!-- Weclapp Resource -->
+        <record id="language_resource" model="weclapp.resource">
+            <field name="name">Language</field>
+            <field name="resource_name">commercialLanguage</field>
+            <field name="odoo_model_id" ref="base.model_res_lang"/>
+            <field name="odoo_mapping_id" ref="weclapp_contacts.language_mapping"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="partners_resource" model="weclapp.resource">
+            <field name="name">Contacts</field>
+            <field name="resource_name">party</field>
+            <field name="odoo_model_id" ref="base.model_res_partner"/>
+            <field name="odoo_mapping_id" ref="weclapp_contacts.contacts_mapping"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="users_resource" model="weclapp.resource">
+            <field name="name">Users</field>
+            <field name="resource_name">user</field>
+            <field name="odoo_model_id" ref="base.model_res_users"/>
+            <field name="odoo_mapping_id" ref="weclapp_contacts.users_mapping"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Weclapp Resource Group -->
+        <record id="contacts_users_resource_group" model="weclapp.resource.group">
+            <field name="name">Contacts / Users</field>
+            <field name="sequence">10</field>
+            <field name="resource_ids" eval="[
+                Command.link(ref('language_resource')),
+                Command.link(ref('partners_resource')),
+                Command.link(ref('users_resource')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

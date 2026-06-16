@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Weclapp Resource Group -->
+        <!-- high sequence to create it at the end -->
+        <record id="documents_resource_group" model="weclapp.resource.group">
+            <field name="name">Documents</field>
+            <field name="sequence">100</field>
+        </record>
+
+    </data>
+</odoo>

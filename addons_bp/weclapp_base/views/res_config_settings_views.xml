@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="base_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">weclapp.base.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="5"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Weclapp Instance" string="Weclapp" data-key="weclapp_base" name="weclapp_base">
+                    <block title="Weclapp">
+                        <setting>
+                            <field name="url" style="width:100% !important" string="URL"/>
+                            <div class="text-muted">
+                                For example https://instance_id.weclapp.com/webapp/api/v1/
+                            </div>
+                        </setting>
+                        <setting id="weclapp_token">
+                            <field name="api_token" style="width:100% !important" password="True" string="API Token"/>
+                            <div class="text-muted">
+                                To find in your Weclapp account settings
+                            </div>
+                        </setting>
+                        <setting>
+                            <button name="action_test_connection"
+                                    string="Test Connection"
+                                    type="object"
+                                    class="oe_highlight" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="weclapp_base_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="base_res_config_settings_view_form"/>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'weclapp_base'}</field>
+    </record>
+
+    <menuitem id="weclapp_base_settings"
+              parent="weclapp_base.weclapp_base_configurations_menu"
+              name="Settings"
+              sequence="10"
+              action="weclapp_base_config_settings_action"
+              groups="base.group_system" />
+</odoo>

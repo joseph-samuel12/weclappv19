@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="product_product_weclapp_sales" model="product.product">
+            <field name="name">Weclapp Sales</field>
+            <field name="standard_price">0.00</field>
+            <field name="list_price">0.00</field>
+            <field name="type">consu</field>
+            <field name="default_code">WECSALES</field>
+            <field name="purchase_ok">False</field>
+        </record>
+
+    </data>
+</odoo>

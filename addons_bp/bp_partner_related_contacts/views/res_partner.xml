@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="weclapp_contacts_inherit_res_partner_search" model="ir.ui.view">
+        <field name="name">weclapp.contacts.inherit.res.partner.search</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="contact_ids" string="Related Contacts"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="weclapp_contacts_inherit_res_partner_form" model="ir.ui.view">
+        <field name="name">weclapp.contacts.inherit.res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <field name="child_ids" position="before">
+                <h3>Contacts &amp; Addresses</h3>
+                <p class="text-muted">
+                    Contacts and Addresses with a Parent and Child relation. They belong <strong>only</strong> to this Contact.
+                </p>
+            </field>
+
+            <field name="child_ids" position="after">
+                <hr/>
+                <h3>Other Contacts</h3>
+                <p class="text-muted">
+                    Persons or Companies related to this Contact, but not as a Parent and Child relation.
+                    They can also be related to <strong>other Contacts or Companies</strong>.
+                </p>
+                <field name="contact_ids" mode="kanban">
+                    <kanban>
+                        <field name="image_128"/>
+                        <field name="avatar_128"/>
+                        <field name="phone"/>
+                        <templates>
+                            <t t-name="card"  class="flex-row">
+                                <aside class="o_kanban_aside_full">
+                                    <field name="avatar_128" class="o_kanban_image_fill w-100" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Contact image" invisible="type != 'contact'"/>
+                                    <field name="avatar_128" class="o_kanban_image_fill w-100" widget="image" options="{'img_class': 'object-fit-contain p-2'}" alt="Contact image" invisible="type == 'contact'"/>
+                                </aside>
+                                <main class="ps-2 ps-md-0">
+                                    <field name="name"/>
+                                    <div t-if="record.email.raw_value" class="text-truncate">
+                                        <i class="fa fa-fw me-1 fa-envelope text-primary" title="Email"/>
+                                        <field name="email"/>
+                                    </div>
+                                    <div>
+                                        <field name="zip"/><t t-if="record.city"> </t>
+                                        <field name="city"/>
+                                    </div>
+                                    <field t-if="record.state_id.raw_value" name="state_id"/><t t-if="record.country_id"> </t>
+                                    <field name="country_id"/>
+                                    <div t-if="record.phone.raw_value">
+                                        <i class="fa fa-fw me-1 fa-phone text-primary" title="Phone"/>
+                                        <field name="phone"/>
+                                    </div>
+                                    <button name="action_convert_related_contacts_to_child" type="object" class="btn btn-secondary" icon="fa-check">Make Child</button>
+                                </main>
+                            </t>
+                        </templates>
+                    </kanban>
+                </field>
+            </field>
+        </field>
+    </record>
+
+</odoo>

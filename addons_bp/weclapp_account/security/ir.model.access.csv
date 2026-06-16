@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+weclapp_tax_all,weclapp.tax.all,model_weclapp_account_tax,base.group_user,1,0,0,0
+weclapp_tax_user,weclapp.tax.user,model_weclapp_account_tax,weclapp_base.group_weclapp_user,1,1,1,1

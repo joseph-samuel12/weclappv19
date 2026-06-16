@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Add Customer and Supplier number to Contacts Mapping Lines-->
+        <record id="contacts_customer_number_mapping" model="odoo.mapping.line">
+            <field name="odoo_mapping_id" ref="weclapp_contacts.contacts_mapping"/>
+            <field name="field_id" ref="weclapp_partner_number.field_res_partner__customer_number"/>
+            <field name="sync_field">True</field>
+            <field name="external_key">customerNumber</field>
+        </record>
+
+        <record id="contacts_supplier_number_mapping" model="odoo.mapping.line">
+            <field name="odoo_mapping_id" ref="weclapp_contacts.contacts_mapping"/>
+            <field name="field_id" ref="weclapp_partner_number.field_res_partner__supplier_number"/>
+            <field name="sync_field">True</field>
+            <field name="external_key">supplierNumber</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="pricelist_item_mapping" model="odoo.mapping">
+            <field name="name">Pricelist Items</field>
+            <field name="model_id" ref="product.model_product_pricelist_item"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_pricelist_item__pricelist_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__pricelist_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return env.company.weclapp_pricelist_id.id
+                    </field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__fixed_price" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__fixed_price"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">price</field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__product_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__product_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">articleId</field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__date_start" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__date_start"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">startDate</field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__date_end" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__date_end"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">endDate</field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_product.field_product_pricelist_item__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_pricelist_item__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_pricelist_item__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

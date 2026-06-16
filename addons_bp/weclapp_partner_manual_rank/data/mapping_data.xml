@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Add Is customer / Is supplier to Contacts Mapping Lines -->
+        <record id="contacts_is_supplier_mapping_line" model="odoo.mapping.line">
+            <field name="odoo_mapping_id" ref="weclapp_contacts.contacts_mapping"/>
+            <field name="field_id" ref="partner_manual_rank.field_res_partner__is_supplier"/>
+            <field name="sync_field">True</field>
+            <field name="use_custom_code">True</field>
+            <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return data.get('supplier', False)
+            </field>
+        </record>
+
+        <record id="contacts_is_customer_mapping_line" model="odoo.mapping.line">
+            <field name="odoo_mapping_id" ref="weclapp_contacts.contacts_mapping"/>
+            <field name="field_id" ref="partner_manual_rank.field_res_partner__is_customer"/>
+            <field name="sync_field">True</field>
+            <field name="use_custom_code">True</field>
+            <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return data.get('customer', False)
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="weclapp_resource_purchase_orders_resource" model="weclapp.resource">
+            <field name="name">Purchase Orders</field>
+            <field name="resource_name">purchaseOrder</field>
+            <field name="odoo_model_id" ref="purchase.model_purchase_order"/>
+            <field name="odoo_mapping_id" ref="weclapp_purchase.purchase_order_mapping"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="weclapp_resource_quotation_requests_resource" model="weclapp.resource">
+            <field name="name">Requests for Quotation</field>
+            <field name="resource_name">purchaseOrderRequest</field>
+            <field name="key_extraction_pattern">purchaseOrderRequestOffers</field>
+            <field name="odoo_model_id" ref="purchase.model_purchase_order"/>
+            <field name="odoo_mapping_id" ref="weclapp_purchase.quotation_request_mapping"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="documents_purchase_orders_resource" model="weclapp.resource">
+            <field name="name">Documents (Purchase Orders)</field>
+            <field name="resource_name">document</field>
+            <field name="odoo_model_id" ref="base.model_ir_attachment"/>
+            <field name="odoo_mapping_id" ref="weclapp_documents.attachment_mapping"/>
+            <field name="loop_over_resource">True</field>
+            <field name="weclapp_resource_id" ref="weclapp_resource_purchase_orders_resource"/>
+            <field name="resource_group_ids" eval="[
+                Command.link(ref('weclapp_documents.documents_resource_group')),
+            ]"/>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Weclapp Resource Group -->
+        <record id="purchase_order_resource_group" model="weclapp.resource.group">
+            <field name="name">Purchase Orders</field>
+            <field name="sequence">20</field>
+            <field name="resource_ids" eval="[
+                Command.link(ref('weclapp_resource_purchase_orders_resource')),
+                Command.link(ref('weclapp_resource_quotation_requests_resource')),
+            ]"/>
+        </record>
+    </data>
+</odoo>

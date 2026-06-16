@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="odoo_mapping_menu_root"
+        name="Odoo Mapping"
+        sequence="6"
+        groups="bp_odoo_mapping.group_odoo_mapping_administrator"
+        web_icon="bp_odoo_mapping,static/description/icon.png"/>
+
+    <menuitem id="odoo_model_mapping_menu"
+        parent="odoo_mapping_menu_root"
+        name="Mappings"
+        groups="bp_odoo_mapping.group_odoo_mapping_administrator"
+        sequence="100"/>
+</odoo>

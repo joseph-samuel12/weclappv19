@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="weclapp_base_connector_menu_root"
+              name="Weclapp"
+              sequence="5"
+              groups="weclapp_base.group_weclapp_user"
+              web_icon="weclapp_base,static/description/icon.png"/>
+
+    <menuitem id="weclapp_base_configurations_menu"
+              parent="weclapp_base_connector_menu_root"
+              name="Configurations"
+              groups="weclapp_base.group_weclapp_administrator"
+              sequence="100"/>
+
+    <menuitem id="weclapp_base_resource_menu"
+              parent="weclapp_base_connector_menu_root"
+              name="Weclapp Resources"
+              groups="weclapp_base.group_weclapp_administrator"
+              sequence="90"/>
+
+</odoo>

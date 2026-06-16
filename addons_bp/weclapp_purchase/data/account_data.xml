@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="mapping_field_bill_account_move_line__purchase_line_id" model="odoo.mapping.line">
+            <field name="field_id" ref="purchase.field_account_move_line__purchase_line_id"/>
+            <field name="odoo_mapping_id" ref="weclapp_account.account_move_purchase_invoice_line_mapping"/>
+            <field name="sync_field">True</field>
+            <field name="use_custom_code">True</field>
+            <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+# like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+# ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+# Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+# libraries like: time, datetime, detutil and print. You can use them inside
+# the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+# tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+# result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    po_line_id = False
+    for item in data.get('purchaseInvoiceItemRelationship', []):
+        if item.get("supplierOrderItemId", False):
+            purchase_line = env["purchase.order.line"].search([("external_id", "=", item["supplierOrderItemId"])], limit=1)
+        if purchase_line:
+            po_line_id = purchase_line.id
+            break
+    return po_line_id
+            </field>
+        </record>
+    </data>
+</odoo>

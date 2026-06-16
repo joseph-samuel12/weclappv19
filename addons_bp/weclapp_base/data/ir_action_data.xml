@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="process_raw_data_action" model="ir.actions.server">
+            <field name="name">Process Raw Data</field>
+            <field name="model_id" ref="weclapp_base.model_weclapp_resource_batch"/>
+            <field name="binding_model_id" ref="weclapp_base.model_weclapp_resource_batch"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                for record in records:
+                    record.process_raw_data()
+            </field>
+        </record>
+    </data>
+</odoo>

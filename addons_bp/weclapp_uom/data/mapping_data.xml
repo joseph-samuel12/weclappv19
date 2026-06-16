@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Mapping: Unit of Measure -->
+        <record id="uom_uom_mapping" model="odoo.mapping">
+            <field name="name">Units of Measure</field>
+            <field name="model_id" ref="uom.model_uom_uom"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_uom_uom__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="uom.field_uom_uom__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+                <record id="mapping_field_uom_uom__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_uom.field_uom_uom__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_uom_uom__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="uom.field_uom_uom__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

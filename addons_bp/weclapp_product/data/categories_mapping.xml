@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="categories_mapping" model="odoo.mapping">
+            <field name="name">Categories</field>
+            <field name="model_id" ref="product.model_product_category"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_categories__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_category__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+                <record id="mapping_field_categories__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_product.field_product_category__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_categories__external_parent_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_product.field_product_category__external_parent_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">parentCategoryId</field>
+                </record>
+
+                <record id="mapping_field_product__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="product.field_product_category__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

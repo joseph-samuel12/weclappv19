@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="helpdesk_team_mapping" model="odoo.mapping">
+            <field name="name">Helpdesk Team</field>
+            <field name="model_id" ref="helpdesk.model_helpdesk_team"/>
+            <field name="line_ids">
+                <record id="mapping_field_helpdesk_team__alias_contact" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__alias_contact"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'everyone'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__alias_defaults" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__alias_defaults"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return '{}'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__alias_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__alias_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 1
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__alias_model_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__alias_model_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return env.ref('weclapp_helpdesk.model_helpdesk_team').id
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__assign_method" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__assign_method"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'randomly'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__privacy_visibility" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__privacy_visibility"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'internal'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_helpdesk.field_helpdesk_team__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_team__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_team__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+            </field>
+
+        </record>
+
+        <record id="helpdesk_ticket_mapping" model="odoo.mapping">
+            <field name="name">Helpdesk Ticket </field>
+            <field name="model_id" ref="helpdesk.model_helpdesk_ticket"/>
+            <field name="line_ids">
+                <record id="mapping_field_helpdesk_ticket__kanban_state" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__kanban_state"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'normal'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__priority" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__priority"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    priority = "1"  # use Medium as default
+    mapping = {
+      "4007": "0",
+      "4008": "1",
+      "4009": "3"
+    }
+    ticket_priority = data.get("ticketPriorityId")
+    if ticket_priority and ticket_priority in mapping:
+      priority = mapping.get(ticket_priority)
+    return priority
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__description" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__description"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">description</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_helpdesk.field_helpdesk_ticket__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">subject</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__partner_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__partner_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">partyId</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__stage_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__stage_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">ticketStatusId</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__team_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__team_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">ticketChannelId</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__external_ticket_ref" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_helpdesk.field_helpdesk_ticket__external_ticket_ref"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">ticketNumber</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket__user_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_ticket__user_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">assignedUserId</field>
+                </record>
+            </field>
+        </record>
+
+        <record id="helpdesk_stage_mapping" model="odoo.mapping">
+            <field name="name">Helpdesk Stage</field>
+            <field name="model_id" ref="helpdesk.model_helpdesk_stage"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_helpdesk_stage__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_stage__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_stage__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_helpdesk.field_helpdesk_stage__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_stage__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="helpdesk.field_helpdesk_stage__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">name</field>
+                </record>
+
+            </field>
+        </record>
+
+        <record id="helpdesk_ticket_comment" model="odoo.mapping">
+            <field name="name">Helpdesk Ticket Comment</field>
+            <field name="model_id" ref="mail.model_mail_message"/>
+            <field name="line_ids">
+                <record id="mapping_field_helpdesk_ticket_comment__author_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__author_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    res = False
+    user_id = data.get('authorUserId')
+    if user_id:
+        user = env['res.users'].search([('external_id', '=', user_id)])
+        res = user.partner_id.id
+    return res
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__message_type" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__message_type"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'comment'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__model" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__model"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'helpdesk.ticket'
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__res_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__res_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    res_id = env['helpdesk.ticket']
+    external_id = data.get('entityId')
+    if external_id:
+      res_id = env['helpdesk.ticket'].search([('external_id', '=', external_id)], limit=1)
+    return res_id.id
+                    </field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_mail.field_mail_message__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_helpdesk_ticket_comment__body" model="odoo.mapping.line">
+                    <field name="field_id" ref="mail.field_mail_message__body"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">comment</field>
+                </record>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

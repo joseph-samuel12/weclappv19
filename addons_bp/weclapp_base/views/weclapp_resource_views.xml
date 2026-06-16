@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Weclapp Resource Group -->
+    <record id="weclapp_resource_group_list_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.group.list.view</field>
+        <field name="model">weclapp.resource.group</field>
+        <field name="arch" type="xml">
+            <list string="Resources">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="state" widget="badge" decoration-danger="state == 'failed'" decoration-success="state == 'done'"/>
+                <field name="stage" widget="badge" decoration-muted="stage == 'planning'"
+                       decoration-info="stage == 'ready'"
+                       decoration-success="stage == 'done'"/>
+                <button name="process_resource_group"
+                        type="object"
+                        invisible="state not in ['draft','failed'] or stage != 'ready'"
+                        string="Process Group"
+                        icon="fa-check"
+                        confirm="This will excecute in background all the needed processes to create Odoo records. Check you logs to see the progress. Do you want to proceed?"/>
+                <button name="action_reset_resource_group" type="object" invisible="state not in ['done','failed']" string="Reset" icon="fa-refresh"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="weclapp_resource_group_form_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.group.form.view</field>
+        <field name="model">weclapp.resource.group</field>
+        <field name="arch" type="xml">
+            <form string="Resource">
+                <field name="stage" invisible="True"/>
+                <header>
+                    <button string="Process Group"
+                            name="process_resource_group"
+                            invisible="stage != 'ready'"
+                            type="object" class="oe_highlight"
+                            confirm="This will excecute in background all the needed processes to create Odoo records. Check you logs to see the progress. Do you want to proceed?"/>
+                    <button name="action_prepare_resources" type="object"
+                            invisible="stage != 'planning'"
+                            string="Prepare Group"
+                            icon="fa-list"/>
+                    <button string="Reset" name="action_reset_resource_group" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="important_warning == False">
+                    <field name="important_warning" class="o_text_overflow" readonly="1"/>
+                </div>
+                <sheet>
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Error"
+                            invisible="state != 'failed'"/>
+                    <widget name="web_ribbon" bg_color="bg-success" title="Done"
+                            invisible="state != 'done'"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="process_date"/>
+                        </group>
+                        <group>
+                            <field name="stage" widget="badge" decoration-muted="stage == 'planning'"
+                                   decoration-info="stage == 'ready'"
+                                   decoration-success="stage == 'done'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="resources" string="Weclapp Resources">
+                            <field name="resource_ids" widget="one2many">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="odoo_model_id"/>
+                                    <field name="total_records"/>
+                                    <field name="total_fetch_records"/>
+                                    <field name="batch_count"/>
+                                    <field name="state" widget="badge" decoration-danger="state in ('fetch_error', 'mapping_error')" decoration-info="state == 'fetched'" decoration-success="state == 'done'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="weclapp_base_resource_group_action" model="ir.actions.act_window">
+        <field name="name">Weclapp Resource Groups</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">weclapp.resource.group</field>
+        <field name="view_id" ref="weclapp_resource_group_list_view"/>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="weclapp_resource_group"
+            parent="weclapp_base.weclapp_base_resource_menu"
+            name="Resource Groups"
+            sequence="20"
+            action="weclapp_base_resource_group_action"
+            groups="base.group_system" />
+
+    <!-- Weclapp Resource -->
+    <record id="weclapp_resource_list_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.list.view</field>
+        <field name="model">weclapp.resource</field>
+        <field name="arch" type="xml">
+            <list string="Resources">
+                <field name="name" />
+                <field name="resource_name" />
+                <field name="odoo_model_id" />
+                <field name="total_records" />
+                <field name="batch_count" />
+                <field name="state" widget="badge" decoration-danger="state in ('fetch_error', 'mapping_error')" decoration-info="state == 'fetched'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="weclapp_resource_form_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.form.view</field>
+        <field name="model">weclapp.resource</field>
+        <field name="arch" type="xml">
+            <form string="Resource">
+                <header>
+                    <!-- TODO: fix this. Is broken bc of threads -->
+                    <button string="Master Run"
+                            name="master_run"
+                            type="object"
+                            class="oe_highlight"
+                            confirm="This will excecute in background all the needed processes to create Odoo records. Check your console logs to see the progress. Do you want to proceed?"/>
+                    <button string="Count"
+                            name="action_count_incoming_records"
+                            type="object"
+                            confirm="This will excecute the count process in background. Check your console logs to see the progress. If you have selected the option 'Loop Over Resource', consider that this counting might be time consuming and is not needed. You can just Fetch without counting. Do you want to proceed?"
+                            class="oe_highlight"/>
+                    <button string="Fetch"
+                            name="action_fetch"
+                            type="object"
+                            class="oe_highlight"
+                            confirm="This will excecute the fetch process in background. Check your console logs to see the progress. Do you want to proceed?"/>
+                    <button string="Reset"
+                            name="action_reset"
+                            type="object"
+                            confirm="This action will Delete all the existing Batches (and its Mapping batches). Do you want to process?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_resource_batch" type="object" class="oe_stat_button" icon="fa-bars" string='Batches'>
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Batches
+                                </span>
+                                <span class="o_stat_value">
+                                    <field name="batch_count" />
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Fetch Error"
+                            invisible="state != 'fetch_error'"/>
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Mapping Error"
+                            invisible="state != 'mapping_error'"/>
+                    <widget name="web_ribbon" bg_color="bg-info" title="Fetched"
+                            invisible="state != 'fetched'"/>
+                    <widget name="web_ribbon" bg_color="bg-success" title="Done"
+                            invisible="state != 'done'"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Fetch Settings">
+                            <field name="resource_name" />
+                            <field name="key_extraction_pattern" />
+                            <field name="odoo_model_id" />
+                            <field name="total_records" />
+                            <field name="records_per_batch" />
+                            <field name="fetch_record_limit" widget='badge'/>
+                            <field name="pages" />
+                            <field name="pagination_mode" />
+                            <field name="start_page"
+                                   invisible="pagination_mode == 'manual'" />
+                            <field name="page"
+                                   invisible="pagination_mode == 'auto'"/>
+                        </group>
+                        <group string="Fetch Results">
+                            <field name="total_fetch_records" />
+                            <field name="fetch_start_date" readonly="1"/>
+                            <field name="fetch_end_date" readonly="1"/>
+                            <field name="fetch_duration" readonly="1"/>
+                        </group>
+                        <group string="Loop Fetch">
+                            <field name="loop_over_resource"/>
+                            <field name="weclapp_resource_id"
+                                   required="loop_over_resource == True"
+                                   invisible="loop_over_resource == False"/>
+                            <field name="loop_pages"/>
+                        </group>
+                        <group string="Mapping Settings">
+                            <field name="odoo_mapping_id"/>
+                            <field name="run_start_date" readonly="1"/>
+                            <field name="run_end_date" readonly="1"/>
+                            <field name="run_duration" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Error Log"
+                              invisible="state not in ['fetch_error', 'mapping_error']">
+                            <field name="error_message" readonly="1"/>
+                        </page>
+                        <page string="Fetch Logs">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="message"/>
+                                    <field name="company_id" optional="hide"/>
+                                    <button name="action_fixed" type="object" string="Fixed" icon="fa-check"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="weclapp_base_resource_action" model="ir.actions.act_window">
+        <field name="name">Weclapp Resources</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">weclapp.resource</field>
+        <field name="view_id" ref="weclapp_resource_list_view"/>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem   id="weclapp_base_resource"
+                parent="weclapp_base.weclapp_base_resource_menu"
+                name="Resource"
+                sequence="21"
+                action="weclapp_base_resource_action"
+                groups="base.group_system" />
+
+    <!-- View for weclapp resource batch -->
+    <record id="weclapp_resource_batch_action" model="ir.actions.act_window">
+        <field name="name">Weclapp Resources Batches</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">weclapp.resource.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="weclapp_resource_batch_view_search" model="ir.ui.view">
+        <field name="name">weclapp.resource.batch.view.search</field>
+        <field name="model">weclapp.resource.batch</field>
+        <field name="arch" type="xml">
+            <search string="Resource Batch Search">
+                <field name="raw_data"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="weclapp_resource_batch_list_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.batch.list.view</field>
+        <field name="model">weclapp.resource.batch</field>
+        <field name="arch" type="xml">
+            <list string="Batches" create="0">
+                <field name="name" />
+                <field name="resource_id" optional="hide"/>
+                <field name="total_records" sum="Total records"/>
+                <field name="page"/>
+                <field name="page_records"/>
+                <field name="state" widget="badge" decoration-danger="state == 'failed'" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+                <field name="company_id" optional="hide"/>
+                <button string="Process Raw Data"
+                        invisible="state not in ['draft','failed']"
+                        name="process_raw_data" type="object"/>
+                <button string="Reset"
+                        invisible="state not in ['done','failed']"
+                        name="action_set_reset" type="object"
+                        confirm="This action will Delete all the batches in the related Mapping. Do you want to process?"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="weclapp_resource_batch_form_view" model="ir.ui.view">
+        <field name="name">weclapp.resource.batch.form.view</field>
+        <field name="model">weclapp.resource.batch</field>
+        <field name="arch" type="xml">
+            <form string="Batches">
+                <header>
+                    <button string="Process Raw Data"
+                            name="process_raw_data"
+                            type="object" class="oe_highlight"/>
+                    <button string="Reset"
+                            invisible="state not in ['done','failed']"
+                            name="action_set_reset" type="object"
+                            confirm="This action will Delete all the batches in the related Mapping. Do you want to process?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_odoo_mapping"
+                                invisible="state not in ['done']"
+                                type="object" class="oe_stat_button" icon="fa-book" string='Mapping'>
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Mapping
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Failed"
+                            invisible="state != 'failed'"/>
+                    <widget name="web_ribbon" bg_color="bg-success" title="Mapped"
+                            invisible="state != 'done'"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="resource_id" readonly="1"/>
+                            <field name="total_records" />
+                        </group>
+                    </group>
+                        <notebook>
+                            <page name="batch_data" string="Batch Data">
+                                <field name="raw_data" />
+                            </page>
+                            <page name="error_log" string="Error Log" invisible="state != 'failed'">
+                                <field name="error_message"/>
+                            </page>
+                        </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

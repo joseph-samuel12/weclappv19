@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Mapping: Purchase Order Line-->
+        <record id="purchase_order_line_mapping" model="odoo.mapping">
+            <field name="name">Purchase Order Line</field>
+            <field name="model_id" ref="purchase.model_purchase_order_line"/>
+            <field name="mapping_type">related_mapping</field>
+            <field name="line_ids">
+
+                <record id="mapping_field_purchase_order_line__price_unit" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__price_unit"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">unitPrice</field>
+                </record>
+
+                <record id="mapping_field_purchase_order_line__tax_ids" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__tax_ids"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    weclapp_tax_id = data.get('taxId', False)
+    taxes = env["account.tax"].search([("external_id", "=", weclapp_tax_id)], limit=1).ids
+    return taxes
+                    </field>
+                </record>
+
+                <record id="mapping_field_purchase_order_line__product_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__product_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    product_id = env.ref("weclapp_purchase.product_product_weclapp_purchases").id
+    articleId = data.get('articleId', False)
+    if articleId:
+        article = env["product.product"]._get_existing_record(articleId)
+        if article:
+            product_id = article.id
+    return product_id
+                    </field>
+                </record>
+
+
+                <record id="mapping_field_purchase_order_line__product_qty" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__product_qty"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">quantity</field>
+                </record>
+
+                <record id="mapping_field_purchase_order_line__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_purchase_order_line__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    re = tools["re"]
+    clean = re.compile(r'&lt;[^>]+&gt;')
+    description = data.get('title', '') + data.get('description', '')
+    description = re.sub(clean, '', description)
+    if description == '':
+      description = 'Weclapp Purchases Item'
+    return description
+                    </field>
+                </record>
+
+                <record id="mapping_field_purchase_order_line__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_purchase.field_purchase_order_line__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+            </field>
+        </record>
+
+        <!-- Mapping: Purchase Order -->
+        <record id="purchase_order_mapping" model="odoo.mapping">
+            <field name="name">Purchase Order</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_purchase_order__currency_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__currency_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">recordCurrencyId</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_purchase.field_purchase_order__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__payment_term_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__payment_term_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">termOfPaymentId</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__user_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__user_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">responsibleUserId</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__date_order" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__date_order"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">orderDate</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__date_approve" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__date_approve"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">orderDate</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__order_line" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__order_line"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">purchaseOrderItems</field>
+                    <field name="related_mapping_id" ref="weclapp_purchase.purchase_order_line_mapping"/>
+                </record>
+
+                <record id="mapping_field_purchase_order__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">purchaseOrderNumber</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__partner_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__partner_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">supplierId</field>
+                </record>
+
+                <record id="mapping_field_purchase_order__state" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__state"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    return 'purchase'
+                    </field>
+                </record>
+
+                <record id="mapping_field_purchase_order__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+
+            </field>
+        </record>
+
+        <!-- Mapping: Quotation Request Line-->
+        <record id="quotation_request_line_mapping" model="odoo.mapping">
+            <field name="name">Quotation Request Line</field>
+            <field name="model_id" ref="purchase.model_purchase_order_line"/>
+            <field name="mapping_type">related_mapping</field>
+            <field name="line_ids">
+
+                <record id="mapping_field_quotation_request_line__product_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__product_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    product_id = env.ref("weclapp_purchase.product_product_weclapp_purchases").id
+    articleId = data.get('articleId', False)
+    if articleId:
+        article = env["product.product"]._get_existing_record(articleId)
+        if article:
+            product_id = article.id
+    return product_id
+                    </field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__product_qty" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__product_qty"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">quantity</field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__price_unit" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__price_unit"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">unitPrice</field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__tax_ids" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__tax_ids"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    weclapp_tax_id = data.get('taxId', False)
+    taxes = env["account.tax"].search([("external_id", "=", weclapp_tax_id)], limit=1).ids
+    return taxes
+                    </field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__name" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order_line__name"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    re = tools["re"]
+    clean = re.compile(r'&lt;[^>]+&gt;')
+    description = data.get('title', '') + data.get('description', '')
+    description = re.sub(clean, '', description)
+    if description == '':
+      description = 'Weclapp Purchases Item'
+    return description
+                    </field>
+                </record>
+
+                <record id="mapping_field_quotation_request_line__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_purchase.field_purchase_order_line__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+            </field>
+        </record>
+
+        <!-- Mapping: Quotation Request -->
+        <record id="quotation_request_mapping" model="odoo.mapping">
+            <field name="name">Request for Quotation</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="line_ids">
+
+                <record id="mapping_field_quotation__currency_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__currency_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    currency_id = env.ref('base.EUR')
+    return currency_id.id
+                    </field>
+                </record>
+
+                <record id="mapping_field_quotation_request__external_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="weclapp_purchase.field_purchase_order__external_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">id</field>
+                </record>
+
+                <record id="mapping_field_quotation_request__date_order" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__date_order"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">offerDate</field>
+                </record>
+
+                <record id="mapping_field_quotation_request__partner_id" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__partner_id"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">supplierId</field>
+                </record>
+
+
+                <record id="mapping_field_quotation_request__order_line" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__order_line"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">purchaseOrderRequestOfferItems</field>
+                    <field name="related_mapping_id" ref="weclapp_purchase.quotation_request_line_mapping"/>
+                </record>
+
+                <record id="mapping_field_quotation_request__state" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__state"/>
+                    <field name="sync_field">True</field>
+                    <field name="use_custom_code">True</field>
+                    <field name="code">
+# Execute custom python code.
+# Consider the following points:
+
+# - Do not change the function name/params. Implement your logic inside the `main` function.
+
+# - Inside the function, you have access to the environment and you can use it
+#   like: env['res.partner'].browse(1)
+
+# - You have access to the self.env.context, using the param `ctx`. You can use it like:
+#   ctx.get('my_key')
+
+# - The parameter `data` is a dictionary containing all the data coming from source.
+#   Use it depending on your specific case.
+
+# - The parameter `tools` is a dictionary that contains some useful python
+#   libraries like: time, datetime, detutil and print. You can use them inside
+#   the function like: tools['time'], tools['datetime'], tools['dateutil'] and
+#   tools['print']('....printing inside function')
+
+# - The function must return something. And this value will be used as the
+#   result of mapping the line where the function is defined.
+
+def main(env, ctx, data, tools):
+    if data.get('status', '') == 'ACCEPTED':
+        return 'purchase'
+    return 'draft'
+                    </field>
+                </record>
+
+                <record id="mapping_field_quotation__create_date" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__create_date"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">createdDate</field>
+                </record>
+
+                <record id="mapping_field_quotation__date_planned" model="odoo.mapping.line">
+                    <field name="field_id" ref="purchase.field_purchase_order__date_planned"/>
+                    <field name="sync_field">True</field>
+                    <field name="external_key">plannedDeliveryDate</field>
+                </record>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>
