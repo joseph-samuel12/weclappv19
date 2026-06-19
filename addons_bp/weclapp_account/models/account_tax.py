@@ -8,4 +8,4 @@ class AccountTax(models.Model):
     _inherit = 'account.tax'
 
     weclapp_tax_id = fields.Many2one("weclapp.account.tax", "Related Weclapp Tax")
-    external_id = fields.Integer(related="weclapp_tax_id.external_id", store=1)
+    external_id = fields.Integer(related="weclapp_tax_id.external_id", store=True)

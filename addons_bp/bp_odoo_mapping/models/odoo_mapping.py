@@ -854,17 +854,13 @@ class OdooMappingBatchOperation(models.Model):
             _logger.info("..... Performing core update operation")
             model_name = self.odoo_mapping_id.model_id.model.replace(".", "_")
             json_data = json.loads(self.raw_data)
-            update_queries = []
             for record in json_data:
                 external_id = record.get("external_id")
                 create_date = record.get("create_date")
-                query = (
-                    f"UPDATE {model_name} SET create_date = '{create_date}' "
-                    f"WHERE external_id = {external_id}"
+                self.env.cr.execute(
+                    f"UPDATE {model_name} SET create_date = %s WHERE external_id = %s",
+                    (create_date, external_id),
                 )
-                update_queries.append(query)
-            bulk_query = ";".join(update_queries)
-            self.env.cr.execute(bulk_query)
             # TODO: revisit this later, it was needed to commit, because
             # some global post-create process needed this data to be
             # already committed.

@@ -342,7 +342,7 @@ class ResPartner(models.Model):
         if email_mapping.get(partner.external_quotation_email_id):
             create_values.append(
                 {
-                    'name': 'Quotataion',
+                    'name': 'Quotation',
                     'type': 'contact',
                     'email': email_mapping.get(partner.external_quotation_email_id),
                 }

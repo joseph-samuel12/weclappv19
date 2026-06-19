@@ -262,10 +262,4 @@ class ResPartner(models.Model):
         records._inverse_name()
         _logger.info("%d partners updated installing module.", len(records))
 
-    # Disabling SQL constraint givint a more explicit error using a Python
-    # contstraint
-    # _sql_constraints = [("check_name", "CHECK( 1=1 )", "Contacts require a name.")]
-    _check_name = models.Constraint(
-        "CHECK(1=1)",
-        "Contacts require a name",
-    )
+    _sql_constraints = [("check_name", "CHECK( 1=1 )", "Contacts require a name.")]

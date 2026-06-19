@@ -239,10 +239,8 @@ class WeclappResource(models.Model):
         for rec in self:
             duration = 0.0
             if rec.run_start_date and rec.run_end_date:
-                start = rec.run_start_date
-                end = rec.run_end_date
-                start_date = fields.Datetime.from_string(start)
-                end_date = fields.Datetime.from_string(end)
+                start_date = rec.run_start_date
+                end_date = rec.run_end_date
                 duration = (end_date - start_date).total_seconds() / 60.0
             rec.run_duration = duration
 
@@ -251,10 +249,8 @@ class WeclappResource(models.Model):
         for rec in self:
             duration = 0.0
             if rec.fetch_start_date and rec.fetch_end_date:
-                start = rec.fetch_start_date
-                end = rec.fetch_end_date
-                start_date = fields.Datetime.from_string(start)
-                end_date = fields.Datetime.from_string(end)
+                start_date = rec.fetch_start_date
+                end_date = rec.fetch_end_date
                 duration = (end_date - start_date).total_seconds() / 60.0
             rec.fetch_duration = duration
 
